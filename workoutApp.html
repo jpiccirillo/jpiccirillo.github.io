@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lower body rebuild</title>
-<meta name="claude:search" content="A six-week strength training plan laid out for a phone, one week per section with each day's exercises, sets and weights. Tap a session to mark it done; the card collapses to one line and the week counters update. Two buttons raise or lower every weight by 10 percent. Plain single-column workout checklist with a sticky week bar.">
+<meta name="claude:search" content="A six-week strength training plan laid out for a phone, one week per section with each day's exercises, sets and weights. Tap a session to mark it done; the card collapses to one line and the week counters update. Two buttons raise or lower every weight by 10 percent, and a button at the bottom restarts the six weeks from the current week. Plain single-column workout checklist with a sticky week bar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;text-transform:upper
 </style>
 <div class="wrap top">
 <h1>Lower body rebuild</h1>
-<p>6 weeks. Dec 19 to Jan 29. Weeks reset on Saturday.</p>
+<p id="span">6 weeks. Dec 26 to Feb 5. Each week runs Saturday to Friday.</p>
 <div class="total"><div class="bar"><i id="bar"></i></div><span id="total">0 of 24 sessions</span></div>
 <div class="bump"><b><span id="lvl">Base weights</span><small id="lvlsub">Every weight as written</small></b><button type="button" id="down" aria-label="Lower all weights by 10%">−10%</button><button type="button" id="up" aria-label="Raise all weights by 10%">+10%</button></div>
 <p id="status" role="status"></p>
@@ -89,10 +89,12 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 .rules{padding:20px 0 48px;color:var(--mute);font-size:15px}
 .rules h2{font-size:20px;color:var(--ink);margin-bottom:6px}
 .rules p{margin:0 0 6px}
+#restart{margin-top:16px;width:100%;min-height:46px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+#restart:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <main class="wrap">
-<section class="week" id="week-1" data-start="2026-12-19">
-<div class="wkhead"><h2>Week 1</h2><p class="dates">Dec 19 – 25</p></div>
+<section class="week" id="week-1" data-start="2026-12-26">
+<div class="wkhead"><h2>Week 1</h2><p class="dates">Dec 26 – Jan 1</p></div>
 <p class="note">Re-entry week. Controlled weights, clean reps.</p>
 <article class="card" data-key="w1-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -148,8 +150,8 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 </tbody></table>
 </article>
 </section>
-<section class="week" id="week-2" data-start="2026-12-26">
-<div class="wkhead"><h2>Week 2</h2><p class="dates">Dec 26 – Jan 1</p></div>
+<section class="week" id="week-2" data-start="2027-01-02">
+<div class="wkhead"><h2>Week 2</h2><p class="dates">Jan 2 – 8</p></div>
 <p class="note">Small jumps on the big lifts. Keep reps in range.</p>
 <article class="card" data-key="w2-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -205,8 +207,8 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 </tbody></table>
 </article>
 </section>
-<section class="week" id="week-3" data-start="2027-01-02">
-<div class="wkhead"><h2>Week 3</h2><p class="dates">Jan 2 – 8</p></div>
+<section class="week" id="week-3" data-start="2027-01-09">
+<div class="wkhead"><h2>Week 3</h2><p class="dates">Jan 9 – 15</p></div>
 <p class="note">Top working week before the deload. Push it.</p>
 <article class="card" data-key="w3-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -262,8 +264,8 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 </tbody></table>
 </article>
 </section>
-<section class="week deload" id="week-4" data-start="2027-01-09">
-<div class="wkhead"><h2>Week 4 <em>Deload</em></h2><p class="dates">Jan 9 – 15</p></div>
+<section class="week deload" id="week-4" data-start="2027-01-16">
+<div class="wkhead"><h2>Week 4 <em>Deload</em></h2><p class="dates">Jan 16 – 22</p></div>
 <p class="note">Deload. Week 3 weights, half the sets. Leave fresh.</p>
 <article class="card" data-key="w4-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -316,8 +318,8 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 </tbody></table>
 </article>
 </section>
-<section class="week" id="week-5" data-start="2027-01-16">
-<div class="wkhead"><h2>Week 5</h2><p class="dates">Jan 16 – 22</p></div>
+<section class="week" id="week-5" data-start="2027-01-23">
+<div class="wkhead"><h2>Week 5</h2><p class="dates">Jan 23 – 29</p></div>
 <p class="note">Back heavier. You should feel fresh.</p>
 <article class="card" data-key="w5-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -373,8 +375,8 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 </tbody></table>
 </article>
 </section>
-<section class="week" id="week-6" data-start="2027-01-23">
-<div class="wkhead"><h2>Week 6</h2><p class="dates">Jan 23 – 29</p></div>
+<section class="week" id="week-6" data-start="2027-01-30">
+<div class="wkhead"><h2>Week 6</h2><p class="dates">Jan 30 – Feb 5</p></div>
 <p class="note">Peak week. Heaviest numbers of the cycle. Finish it.</p>
 <article class="card" data-key="w6-la">
 <header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
@@ -437,11 +439,12 @@ td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
 <p>A bad week still counts if both lower days got done.</p>
 <p>Scale not up about half a pound from last Saturday: add 300 calories a day.</p>
 <p>No front squats this cycle.</p>
+<button type="button" id="restart">Start a new cycle this week</button>
 </section>
 </main>
 <script>
 (function(){
-var LS="lbr-done-v1", done=new Set(), db=null, gotServer=false;
+var cySaved=false, LS="lbr-done-v1", done=new Set(), db=null, gotServer=false;
 try{JSON.parse(localStorage.getItem(LS)||"[]").forEach(function(k){done.add(k)})}catch(e){}
 var cards=[].slice.call(document.querySelectorAll(".card")), status=document.getElementById("status");
 function paint(){
@@ -455,15 +458,38 @@ function paint(){
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(Array.from(done)))}catch(e){}}
 function toggle(key){
   var on=!done.has(key); if(on)done.add(key);else done.delete(key); paint(); saveLocal();
+  if(db&&!cySaved){cySaved=true;try{db.doc("settings/cycle").set({start:start,at:Date.now()})}catch(e){}}
   if(db){try{Promise.resolve(db.doc("done/"+key).set({key:key,done:on,at:Date.now()})).then(function(){status.textContent=""},function(){status.textContent="Couldn't save that one online. It is kept on this device."})}catch(e){status.textContent="Couldn't save that one online. It is kept on this device."}}
 }
 cards.forEach(function(c){c.querySelector(".done").addEventListener("click",function(){toggle(c.dataset.key)})});
-// current week
-var today=new Date(), cur=0;
-document.querySelectorAll(".week").forEach(function(s){var p=s.dataset.start.split("-"),st=new Date(+p[0],p[1]-1,+p[2]),en=new Date(st);en.setDate(en.getDate()+7);
-  if(today>=st&&today<en){cur=+s.id.split("-")[1];s.classList.add("now");}});
-if(cur){document.querySelector('nav a[data-week="'+cur+'"]').classList.add("now");
-  if(!location.hash&&cur>1){var el=document.getElementById("week-"+cur);requestAnimationFrame(function(){el.scrollIntoView({block:"start",behavior:"auto"})});}}
+// cycle dates: week 1 starts on a Saturday that is stored, so the plan never goes stale
+var CY="lbr-start-v1", start=null, MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function pad(n){return(n<10?"0":"")+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function thisSat(){var x=new Date();x=new Date(x.getFullYear(),x.getMonth(),x.getDate());x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+function okDate(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)}
+try{var sv=localStorage.getItem(CY);if(okDate(sv))start=sv}catch(e){}
+if(!start){start=iso(thisSat());try{localStorage.setItem(CY,start)}catch(e){}}
+function fmt(d){return MON[d.getMonth()]+" "+d.getDate()}
+function paintDates(scroll){
+  var today=new Date(),cur=0,first=parse(start),last=null;
+  for(var n=1;n<=6;n++){var st=parse(start);st.setDate(st.getDate()+7*(n-1));var en=new Date(st);en.setDate(en.getDate()+6);last=en;
+    var nx=new Date(st);nx.setDate(nx.getDate()+7);var sec=document.getElementById("week-"+n),on=today>=st&&today<nx;
+    sec.querySelector(".dates").textContent=fmt(st)+" – "+(st.getMonth()===en.getMonth()?en.getDate():fmt(en));
+    sec.classList.toggle("now",on);document.querySelector('nav a[data-week="'+n+'"]').classList.toggle("now",on);if(on)cur=n;}
+  document.getElementById("span").textContent="6 weeks. "+fmt(first)+" to "+fmt(last)+". Each week runs Saturday to Friday.";
+  if(scroll&&!location.hash&&cur>1){var el=document.getElementById("week-"+cur);requestAnimationFrame(function(){el.scrollIntoView({block:"start",behavior:"auto"})});}
+}
+paintDates(true);
+var rb=document.getElementById("restart"),armed=0;
+rb.addEventListener("click",function(){
+  if(!armed){armed=1;rb.textContent="Tap again to clear all marks and restart";setTimeout(function(){armed=0;rb.textContent="Start a new cycle this week"},4000);return}
+  armed=0;rb.textContent="Start a new cycle this week";
+  var old=Array.from(done);done=new Set();start=iso(thisSat());paint();saveLocal();paintDates(false);try{localStorage.setItem(CY,start)}catch(e){}
+  if(db){try{db.doc("settings/cycle").set({start:start,at:Date.now()});old.forEach(function(k){db.doc("done/"+k).set({key:k,done:false,at:Date.now()})})}catch(e){}}
+  status.textContent="New cycle started. Week 1 is "+document.querySelector("#week-1 .dates").textContent+".";scrollTo(0,0);
+});
 // weight level: each step is 10% on top of the last, rounded to loadable numbers
 var LV="lbr-level-v1", level=0, MAXL=6;
 try{level=Math.max(0,Math.min(MAXL,parseInt(localStorage.getItem(LV)||"0",10)||0))}catch(e){}
@@ -498,6 +524,7 @@ if(window.claude&&window.claude.use){
     if(!d){return}
     db=d;
     try{Promise.resolve(db.doc("settings/weights").get()).then(function(s){if(s&&s.exists&&!(s.metadata&&s.metadata.fromCache)){var v=s.data();if(v&&typeof v.level==="number"){level=Math.max(0,Math.min(MAXL,v.level));paintW();try{localStorage.setItem(LV,String(level))}catch(e){}}}else if(s&&!s.exists&&level>0&&!(s.metadata&&s.metadata.fromCache)){db.doc("settings/weights").set({level:level,at:Date.now()})}}).catch(function(){})}catch(e){}
+    try{Promise.resolve(db.doc("settings/cycle").get()).then(function(s){if(s&&s.exists&&!(s.metadata&&s.metadata.fromCache)){var v=s.data();if(v&&okDate(v.start)&&v.start!==start){start=v.start;paintDates(false);try{localStorage.setItem(CY,start)}catch(e){}}}}).catch(function(){})}catch(e){}
     try{db.collection("done").onSnapshot(apply,function(){status.textContent="Sync is unavailable. Marks are kept on this device."})}
     catch(e){try{db.collection("done").get().then(apply)}catch(e2){}}
   }).catch(function(){});
