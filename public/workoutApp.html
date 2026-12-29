@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lower body rebuild</title>
+<meta name="claude:search" content="A six-week strength training plan laid out for a phone, one week per section with each day's exercises, sets and weights. Tap a session to mark it done; the card collapses to one line and the week counters update. Two buttons raise or lower every weight by 10 percent. Plain single-column workout checklist with a sticky week bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: one column, sticky week bar, a card per session */
+  --bg:#eef0ee; --card:#fbfcfb; --ink:#15191c; --mute:#5d666c; --line:#d3d8d5; --accent:#c8401a; --ok:#1d7f4a; --okbg:#e2f1e7;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111416;--card:#1a1f22;--ink:#eceeed;--mute:#98a2a7;--line:#2e3639;--accent:#ff7a4d;--ok:#4cc483;--okbg:#17301f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111416;--card:#1a1f22;--ink:#eceeed;--mute:#98a2a7;--line:#2e3639;--accent:#ff7a4d;--ok:#4cc483;--okbg:#17301f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:.02em}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-top:22px;padding-bottom:14px}
+.top h1{font-size:38px;line-height:1}
+.top p{margin:6px 0 0;color:var(--mute)}
+.total{margin-top:14px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.total span{font:600 15px var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bump{margin-top:14px;display:flex;align-items:center;gap:8px}
+.bump b{flex:1;font-weight:600}
+.bump b small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bump button{min-width:64px;min-height:44px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:600 15px var(--body);cursor:pointer}
+.bump button:disabled{opacity:.35;cursor:default}
+.bump button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#status{margin:8px 0 0;font-size:13px;color:var(--mute);min-height:18px}
+</style>
+<div class="wrap top">
+<h1>Lower body rebuild</h1>
+<p>6 weeks. Dec 19 to Jan 29. Weeks reset on Saturday.</p>
+<div class="total"><div class="bar"><i id="bar"></i></div><span id="total">0 of 24 sessions</span></div>
+<div class="bump"><b><span id="lvl">Base weights</span><small id="lvlsub">Every weight as written</small></b><button type="button" id="down" aria-label="Lower all weights by 10%">−10%</button><button type="button" id="up" aria-label="Raise all weights by 10%">+10%</button></div>
+<p id="status" role="status"></p>
+</div>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
+nav a{display:flex;flex-direction:column;align-items:center;padding:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;line-height:1.15}
+nav a b{font:700 18px var(--disp)}
+nav a span{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+nav a.now{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+nav a.full{background:var(--okbg);border-color:var(--ok)}
+nav a.full span{color:var(--ok);font-weight:600}
+nav a:focus-visible,.done:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<nav aria-label="Weeks"><div class="wrap"><a href="#week-1" data-week="1"><b>W1</b><span id="cnt-1">0/4</span></a><a href="#week-2" data-week="2"><b>W2</b><span id="cnt-2">0/4</span></a><a href="#week-3" data-week="3"><b>W3</b><span id="cnt-3">0/4</span></a><a href="#week-4" data-week="4"><b>W4</b><span id="cnt-4">0/4</span></a><a href="#week-5" data-week="5"><b>W5</b><span id="cnt-5">0/4</span></a><a href="#week-6" data-week="6"><b>W6</b><span id="cnt-6">0/4</span></a></div></nav>
+<style>
+.week{padding:26px 0 6px}
+.wkhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wkhead h2{font-size:30px;line-height:1}
+.wkhead h2 em{font-style:normal;font-size:15px;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:4px;background:var(--ink);color:var(--bg)}
+.dates{margin:0;color:var(--mute);font-weight:500;white-space:nowrap}
+.week.now .wkhead h2{color:var(--accent)}
+.note{margin:4px 0 14px;color:var(--mute);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.card header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 10px 14px}
+.dayname{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.card h3{font-size:24px;line-height:1.05}
+.done{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer;white-space:nowrap}
+.box{width:20px;height:20px;border:2px solid currentColor;border-radius:5px;display:grid;place-items:center}
+.card.is-done{border-color:var(--ok)}
+.card.is-done .done{background:var(--ok);border-color:var(--ok);color:#fff}
+.card.is-done .box::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.card.is-done table{display:none}
+.card.is-done header{padding-top:8px;padding-bottom:8px}
+.card.is-done h3{font-size:20px}
+.card.is-done header{background:var(--okbg)}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:baseline}
+td.ex{padding-left:14px;font-weight:500}
+td.sr{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+td.wt{padding-right:14px;text-align:right;white-space:nowrap;font:700 21px var(--disp);font-variant-numeric:tabular-nums;width:1%;min-width:74px}
+td.wt .u{font:500 12px var(--body);color:var(--mute);margin-left:2px}
+.card.opt{border-style:dashed}
+.card.opt td.wt{font-size:17px}
+.rules{padding:20px 0 48px;color:var(--mute);font-size:15px}
+.rules h2{font-size:20px;color:var(--ink);margin-bottom:6px}
+.rules p{margin:0 0 6px}
+</style>
+<main class="wrap">
+<section class="week" id="week-1" data-start="2026-12-19">
+<div class="wkhead"><h2>Week 1</h2><p class="dates">Dec 19 – 25</p></div>
+<p class="note">Re-entry week. Controlled weights, clean reps.</p>
+<article class="card" data-key="w1-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w1-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">4 × 8–12</td><td class="wt" data-base="250"><span class="n">250</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">4 × 10</td><td class="wt" data-base="115"><span class="n">115</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">3 × 10/leg</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">3 × 12</td><td class="wt" data-base="160"><span class="n">160</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">3 × 12–15</td><td class="wt" data-base="25"><span class="n">25</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w1-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w1-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">4 × 10–12</td><td class="wt" data-base="115"><span class="n">115</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">3 × 12</td><td class="wt" data-base="140"><span class="n">140</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="33"><span class="n">33</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w1-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w1-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">4 × 12–16</td><td class="wt" data-base="380"><span class="n">380</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">3 × 10–12</td><td class="wt" data-base="110"><span class="n">110</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 20–25</td><td class="wt" data-base="180"><span class="n">180</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 15</td><td class="wt" data-base="150"><span class="n">150</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w1-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w1-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="135"><span class="n">135</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">3 × 10</td><td class="wt" data-base="65"><span class="n">65</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">3 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">3 × 12</td><td class="wt" data-base="65"><span class="n">65</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">3 × 12</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w1-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w1-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Cable kickback</td><td class="sr">3 × 15–20</td><td class="wt"><span class="n">light</span></td></tr>
+<tr><td class="ex">Band walks</td><td class="sr">2 × 52 steps</td><td class="wt"><span class="n">gray band</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 15–20</td><td class="wt" data-base="22"><span class="n">22</span></td></tr>
+<tr><td class="ex">Push-ups</td><td class="sr">2 × 20</td><td class="wt"><span class="n">BW</span></td></tr>
+</tbody></table>
+</article>
+</section>
+<section class="week" id="week-2" data-start="2026-12-26">
+<div class="wkhead"><h2>Week 2</h2><p class="dates">Dec 26 – Jan 1</p></div>
+<p class="note">Small jumps on the big lifts. Keep reps in range.</p>
+<article class="card" data-key="w2-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w2-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">4 × 8–12</td><td class="wt" data-base="260"><span class="n">260</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">4 × 10</td><td class="wt" data-base="125"><span class="n">125</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">3 × 10/leg</td><td class="wt" data-base="80"><span class="n">80</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">3 × 12</td><td class="wt" data-base="165"><span class="n">165</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">3 × 12–15</td><td class="wt" data-base="25"><span class="n">25</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w2-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w2-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">4 × 10–12</td><td class="wt" data-base="120"><span class="n">120</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">3 × 12</td><td class="wt" data-base="140"><span class="n">140</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="33"><span class="n">33</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w2-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w2-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">4 × 12–16</td><td class="wt" data-base="390"><span class="n">390</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">3 × 10–12</td><td class="wt" data-base="115"><span class="n">115</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 20–25</td><td class="wt" data-base="180"><span class="n">180</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 15</td><td class="wt" data-base="150"><span class="n">150</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w2-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w2-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="135"><span class="n">135</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">3 × 10</td><td class="wt" data-base="65"><span class="n">65</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">3 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">3 × 12</td><td class="wt" data-base="65"><span class="n">65</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">3 × 12</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w2-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w2-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Cable kickback</td><td class="sr">3 × 15–20</td><td class="wt"><span class="n">light</span></td></tr>
+<tr><td class="ex">Band walks</td><td class="sr">2 × 52 steps</td><td class="wt"><span class="n">gray band</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 15–20</td><td class="wt" data-base="22"><span class="n">22</span></td></tr>
+<tr><td class="ex">Push-ups</td><td class="sr">2 × 20</td><td class="wt"><span class="n">BW</span></td></tr>
+</tbody></table>
+</article>
+</section>
+<section class="week" id="week-3" data-start="2027-01-02">
+<div class="wkhead"><h2>Week 3</h2><p class="dates">Jan 2 – 8</p></div>
+<p class="note">Top working week before the deload. Push it.</p>
+<article class="card" data-key="w3-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w3-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">4 × 8–12</td><td class="wt" data-base="270"><span class="n">270</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">4 × 10</td><td class="wt" data-base="135"><span class="n">135</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">3 × 10/leg</td><td class="wt" data-base="85"><span class="n">85</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">3 × 12</td><td class="wt" data-base="170"><span class="n">170</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">3 × 12–15</td><td class="wt" data-base="35"><span class="n">35</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w3-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w3-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="160"><span class="n">160</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">4 × 10–12</td><td class="wt" data-base="120"><span class="n">120</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">3 × 12</td><td class="wt" data-base="145"><span class="n">145</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="33"><span class="n">33</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w3-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w3-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">4 × 12–16</td><td class="wt" data-base="400"><span class="n">400</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">3 × 10–12</td><td class="wt" data-base="120"><span class="n">120</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 20–25</td><td class="wt" data-base="190"><span class="n">190</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 15</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="80"><span class="n">80</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w3-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w3-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="140"><span class="n">140</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">3 × 10</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">3 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">3 × 12</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">3 × 12</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w3-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w3-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Cable kickback</td><td class="sr">3 × 15–20</td><td class="wt"><span class="n">light</span></td></tr>
+<tr><td class="ex">Band walks</td><td class="sr">2 × 52 steps</td><td class="wt"><span class="n">gray band</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 15–20</td><td class="wt" data-base="22"><span class="n">22</span></td></tr>
+<tr><td class="ex">Push-ups</td><td class="sr">2 × 20</td><td class="wt"><span class="n">BW</span></td></tr>
+</tbody></table>
+</article>
+</section>
+<section class="week deload" id="week-4" data-start="2027-01-09">
+<div class="wkhead"><h2>Week 4 <em>Deload</em></h2><p class="dates">Jan 9 – 15</p></div>
+<p class="note">Deload. Week 3 weights, half the sets. Leave fresh.</p>
+<article class="card" data-key="w4-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w4-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 8–12</td><td class="wt" data-base="270"><span class="n">270</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">2 × 10</td><td class="wt" data-base="135"><span class="n">135</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">2 × 10/leg</td><td class="wt" data-base="85"><span class="n">85</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 12</td><td class="wt" data-base="170"><span class="n">170</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">2 × 12–15</td><td class="wt" data-base="35"><span class="n">35</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w4-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w4-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">2 × 8–10</td><td class="wt" data-base="160"><span class="n">160</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">2 × 10–12</td><td class="wt" data-base="120"><span class="n">120</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">2 × 12</td><td class="wt" data-base="145"><span class="n">145</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">2 × 12–16</td><td class="wt" data-base="33"><span class="n">33</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w4-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w4-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">2 × 12–16</td><td class="wt" data-base="400"><span class="n">400</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">2 × 10–12</td><td class="wt" data-base="120"><span class="n">120</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">1 × 20–25</td><td class="wt" data-base="190"><span class="n">190</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">1 × 15</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">2 × 12–16</td><td class="wt" data-base="80"><span class="n">80</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w4-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w4-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">2 × 8–10</td><td class="wt" data-base="140"><span class="n">140</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">2 × 10</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">2 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">2 × 12</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">2 × 12</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w4-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w4-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Optional pump day</td><td class="sr">0–2 movements</td><td class="wt">light</td></tr>
+</tbody></table>
+</article>
+</section>
+<section class="week" id="week-5" data-start="2027-01-16">
+<div class="wkhead"><h2>Week 5</h2><p class="dates">Jan 16 – 22</p></div>
+<p class="note">Back heavier. You should feel fresh.</p>
+<article class="card" data-key="w5-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w5-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">4 × 8–12</td><td class="wt" data-base="280"><span class="n">280</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">4 × 10</td><td class="wt" data-base="145"><span class="n">145</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">3 × 10/leg</td><td class="wt" data-base="90"><span class="n">90</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">3 × 12</td><td class="wt" data-base="175"><span class="n">175</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">3 × 12–15</td><td class="wt" data-base="35"><span class="n">35</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w5-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w5-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="160"><span class="n">160</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">4 × 10–12</td><td class="wt" data-base="125"><span class="n">125</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">3 × 12</td><td class="wt" data-base="145"><span class="n">145</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="36"><span class="n">36</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w5-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w5-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">4 × 12–16</td><td class="wt" data-base="410"><span class="n">410</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">3 × 10–12</td><td class="wt" data-base="125"><span class="n">125</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 20–25</td><td class="wt" data-base="190"><span class="n">190</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 15</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="80"><span class="n">80</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w5-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w5-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="140"><span class="n">140</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">3 × 10</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">3 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">3 × 12</td><td class="wt" data-base="70"><span class="n">70</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">3 × 12</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w5-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w5-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Cable kickback</td><td class="sr">3 × 15–20</td><td class="wt"><span class="n">light</span></td></tr>
+<tr><td class="ex">Band walks</td><td class="sr">2 × 52 steps</td><td class="wt"><span class="n">gray band</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 15–20</td><td class="wt" data-base="22"><span class="n">22</span></td></tr>
+<tr><td class="ex">Push-ups</td><td class="sr">2 × 20</td><td class="wt"><span class="n">BW</span></td></tr>
+</tbody></table>
+</article>
+</section>
+<section class="week" id="week-6" data-start="2027-01-23">
+<div class="wkhead"><h2>Week 6</h2><p class="dates">Jan 23 – 29</p></div>
+<p class="note">Peak week. Heaviest numbers of the cycle. Finish it.</p>
+<article class="card" data-key="w6-la">
+<header><div><span class="dayname">Sat</span><h3>Lower A</h3></div>
+<button type="button" class="done" id="btn-w6-la" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">4 × 8–12</td><td class="wt" data-base="290"><span class="n">290</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell RDL</td><td class="sr">4 × 10</td><td class="wt" data-base="155"><span class="n">155</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell reverse lunge</td><td class="sr">3 × 10/leg</td><td class="wt" data-base="95"><span class="n">95</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">3 × 12</td><td class="wt" data-base="180"><span class="n">180</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Back extension</td><td class="sr">3 × 12–15</td><td class="wt" data-base="45"><span class="n">45</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w6-ua">
+<header><div><span class="dayname">Sun</span><h3>Upper A</h3></div>
+<button type="button" class="done" id="btn-w6-ua" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Bench press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="165"><span class="n">165</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Lat pulldown</td><td class="sr">4 × 10–12</td><td class="wt" data-base="125"><span class="n">125</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated cable row</td><td class="sr">3 × 12</td><td class="wt" data-base="150"><span class="n">150</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="36"><span class="n">36</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w6-lb">
+<header><div><span class="dayname">Tue</span><h3>Lower B</h3></div>
+<button type="button" class="done" id="btn-w6-lb" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Leg press</td><td class="sr">4 × 12–16</td><td class="wt" data-base="420"><span class="n">420</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Pendulum squat</td><td class="sr">3 × 10–12</td><td class="wt" data-base="130"><span class="n">130</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Hip thrust (machine)</td><td class="sr">2 × 20–25</td><td class="wt" data-base="200"><span class="n">200</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Leg curl (Gold&#x27;s)</td><td class="sr">2 × 15</td><td class="wt" data-base="160"><span class="n">160</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Seated calf raise</td><td class="sr">3 × 12–16</td><td class="wt" data-base="90"><span class="n">90</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card" data-key="w6-ub">
+<header><div><span class="dayname">Thu</span><h3>Upper B</h3></div>
+<button type="button" class="done" id="btn-w6-ub" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Incline barbell press</td><td class="sr">4 × 8–10</td><td class="wt" data-base="145"><span class="n">145</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Barbell OHP</td><td class="sr">3 × 10</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Dips</td><td class="sr">3 × 12</td><td class="wt"><span class="n">BW</span></td></tr>
+<tr><td class="ex">Barbell curl</td><td class="sr">3 × 12</td><td class="wt" data-base="75"><span class="n">75</span><span class="u">lb</span></td></tr>
+<tr><td class="ex">Rope pushdown</td><td class="sr">3 × 12</td><td class="wt" data-base="80"><span class="n">80</span><span class="u">lb</span></td></tr>
+</tbody></table>
+</article>
+<article class="card opt" data-key="w6-d5">
+<header><div><span class="dayname">Fri · optional</span><h3>Pump day</h3></div>
+<button type="button" class="done" id="btn-w6-d5" aria-pressed="false"><span class="box" aria-hidden="true"></span><span class="lbl">Mark done</span></button></header>
+<table><tbody>
+<tr><td class="ex">Cable kickback</td><td class="sr">3 × 15–20</td><td class="wt"><span class="n">light</span></td></tr>
+<tr><td class="ex">Band walks</td><td class="sr">2 × 52 steps</td><td class="wt"><span class="n">gray band</span></td></tr>
+<tr><td class="ex">Cable lateral raise</td><td class="sr">3 × 15–20</td><td class="wt" data-base="22"><span class="n">22</span></td></tr>
+<tr><td class="ex">Push-ups</td><td class="sr">2 × 20</td><td class="wt"><span class="n">BW</span></td></tr>
+</tbody></table>
+</article>
+</section>
+
+<section class="rules">
+<h2>Rules</h2>
+<p>Hit the top of the rep range on every set, then use next week's weight. Miss it and repeat the weight.</p>
+<p>A bad week still counts if both lower days got done.</p>
+<p>Scale not up about half a pound from last Saturday: add 300 calories a day.</p>
+<p>No front squats this cycle.</p>
+</section>
+</main>
+<script>
+(function(){
+var LS="lbr-done-v1", done=new Set(), db=null, gotServer=false;
+try{JSON.parse(localStorage.getItem(LS)||"[]").forEach(function(k){done.add(k)})}catch(e){}
+var cards=[].slice.call(document.querySelectorAll(".card")), status=document.getElementById("status");
+function paint(){
+  var tot=0;
+  cards.forEach(function(c){var on=done.has(c.dataset.key);c.classList.toggle("is-done",on);
+    var b=c.querySelector(".done");b.setAttribute("aria-pressed",on?"true":"false");b.querySelector(".lbl").textContent=on?"Done":"Mark done";});
+  for(var n=1;n<=6;n++){var k=0;["la","ua","lb","ub"].forEach(function(s){if(done.has("w"+n+"-"+s))k++});var x=done.has("w"+n+"-d5")?1:0;tot+=k+x;
+    document.getElementById("cnt-"+n).textContent=(k+x)+"/4";document.querySelector('nav a[data-week="'+n+'"]').classList.toggle("full",k===4);}
+  document.getElementById("total").textContent=tot+" of 24 sessions";document.getElementById("bar").style.width=Math.min(100,tot/24*100)+"%";
+}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(Array.from(done)))}catch(e){}}
+function toggle(key){
+  var on=!done.has(key); if(on)done.add(key);else done.delete(key); paint(); saveLocal();
+  if(db){try{Promise.resolve(db.doc("done/"+key).set({key:key,done:on,at:Date.now()})).then(function(){status.textContent=""},function(){status.textContent="Couldn't save that one online. It is kept on this device."})}catch(e){status.textContent="Couldn't save that one online. It is kept on this device."}}
+}
+cards.forEach(function(c){c.querySelector(".done").addEventListener("click",function(){toggle(c.dataset.key)})});
+// current week
+var today=new Date(), cur=0;
+document.querySelectorAll(".week").forEach(function(s){var p=s.dataset.start.split("-"),st=new Date(+p[0],p[1]-1,+p[2]),en=new Date(st);en.setDate(en.getDate()+7);
+  if(today>=st&&today<en){cur=+s.id.split("-")[1];s.classList.add("now");}});
+if(cur){document.querySelector('nav a[data-week="'+cur+'"]').classList.add("now");
+  if(!location.hash&&cur>1){var el=document.getElementById("week-"+cur);requestAnimationFrame(function(){el.scrollIntoView({block:"start",behavior:"auto"})});}}
+// weight level: each step is 10% on top of the last, rounded to loadable numbers
+var LV="lbr-level-v1", level=0, MAXL=6;
+try{level=Math.max(0,Math.min(MAXL,parseInt(localStorage.getItem(LV)||"0",10)||0))}catch(e){}
+var wts=[].slice.call(document.querySelectorAll("td.wt[data-base]"));
+function scaled(b){var v=b*Math.pow(1.1,level),st=v<40?2.5:5;return Math.round(v/st)*st}
+function paintW(){
+  wts.forEach(function(td){td.querySelector(".n").textContent=String(scaled(+td.dataset.base))});
+  var pct=Math.round((Math.pow(1.1,level)-1)*100);
+  document.getElementById("lvl").textContent=level?("Weights +"+pct+"%"):"Base weights";
+  document.getElementById("lvlsub").textContent=level?(level+(level>1?" bumps":" bump")+" of 10%, rounded to the nearest 5 lb"):"Every weight as written";
+  document.getElementById("down").disabled=level<=0;document.getElementById("up").disabled=level>=MAXL;
+}
+function setLevel(n){level=Math.max(0,Math.min(MAXL,n));paintW();try{localStorage.setItem(LV,String(level))}catch(e){}
+  if(db){try{Promise.resolve(db.doc("settings/weights").set({level:level,at:Date.now()})).catch(function(){status.textContent="Couldn't save the weight level online. It is kept on this device."})}catch(e){}}}
+document.getElementById("up").addEventListener("click",function(){setLevel(level+1)});
+document.getElementById("down").addEventListener("click",function(){setLevel(level-1)});
+paintW();
+paint();
+// shared storage so marks follow you across devices
+function apply(snap){
+  if(!snap||!snap.docs)return;
+  var fromCache=snap.metadata&&snap.metadata.fromCache;
+  if(fromCache&&snap.docs.length===0)return;
+  var s=new Set();snap.docs.forEach(function(d){var v=d.data();if(v&&v.key&&v.done)s.add(v.key)});
+  if(!fromCache&&!gotServer){gotServer=true;
+    // push marks made on this device before sync, once
+    done.forEach(function(k){if(!s.has(k)){s.add(k);try{db.doc("done/"+k).set({key:k,done:true,at:Date.now()})}catch(e){}}});}
+  done=s;paint();saveLocal();
+}
+if(window.claude&&window.claude.use){
+  Promise.resolve(window.claude.use("db")).then(function(d){
+    if(!d){return}
+    db=d;
+    try{Promise.resolve(db.doc("settings/weights").get()).then(function(s){if(s&&s.exists&&!(s.metadata&&s.metadata.fromCache)){var v=s.data();if(v&&typeof v.level==="number"){level=Math.max(0,Math.min(MAXL,v.level));paintW();try{localStorage.setItem(LV,String(level))}catch(e){}}}else if(s&&!s.exists&&level>0&&!(s.metadata&&s.metadata.fromCache)){db.doc("settings/weights").set({level:level,at:Date.now()})}}).catch(function(){})}catch(e){}
+    try{db.collection("done").onSnapshot(apply,function(){status.textContent="Sync is unavailable. Marks are kept on this device."})}
+    catch(e){try{db.collection("done").get().then(apply)}catch(e2){}}
+  }).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
